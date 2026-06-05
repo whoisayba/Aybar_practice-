@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1F4E79">
+  <meta name="description" content="PWA-приложение для студентов АВПК: задачи, заметки, оценки и расписание">
+  <title>Студенческий помощник АВПК</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1 id="page-title">Главная</h1>
+  </header>
+
+  <main id="app">
+    <section id="home" class="screen active" aria-labelledby="home-title">
+      <h2 id="home-title">Добро пожаловать!</h2>
+      <p>Это твой помощник на учёбе. Используй разделы внизу.</p>
+
+      <div class="card greeting-card">
+        <h3 id="greeting-text">Привет, студент!</h3>
+        <p>Здесь собраны задачи, заметки, оценки и расписание.</p>
+      </div>
+
+      <div class="card summary-card">
+        <h3>Сводка</h3>
+        <div class="summary-grid">
+          <div>
+            <strong id="summary-tasks">0</strong>
+            <span>задач</span>
+          </div>
+          <div>
+            <strong id="summary-notes">0</strong>
+            <span>заметок</span>
+          </div>
+          <div>
+            <strong id="summary-grades">0</strong>
+            <span>оценок</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card settings-card">
+        <h3>Настройки</h3>
+        <label class="theme-row" for="theme-toggle">
+          <span>Тёмная тема</span>
+          <input type="checkbox" id="theme-toggle">
+        </label>
+        <button id="reset-data" class="btn btn-danger" type="button">Сбросить все данные</button>
+      </div>
+    </section>
+
+    <section id="tasks" class="screen" aria-labelledby="tasks-title">
+      <h2 id="tasks-title">Задачи</h2>
+      <form id="task-form" class="form-card">
+        <input type="text" id="task-input" placeholder="Что нужно сделать?" required>
+        <button type="submit" class="btn">Добавить задачу</button>
+      </form>
+
+      <div id="task-stats" class="stats-line"></div>
+      <div class="filters" role="group" aria-label="Фильтр задач">
+        <button class="filter-btn active" data-filter="all" type="button">Все</button>
+        <button class="filter-btn" data-filter="active" type="button">Активные</button>
+        <button class="filter-btn" data-filter="done" type="button">Выполненные</button>
+      </div>
+      <div id="task-list"></div>
+    </section>
+
+    <section id="notes" class="screen" aria-labelledby="notes-title">
+      <h2 id="notes-title">Заметки</h2>
+      <form id="note-form" class="form-card">
+        <input type="text" id="note-title" placeholder="Заголовок заметки" required>
+        <textarea id="note-content" placeholder="Текст заметки..." rows="4" required></textarea>
+        <button type="submit" class="btn">Сохранить заметку</button>
+      </form>
+      <div id="note-list"></div>
+    </section>
+
+    <section id="grades" class="screen" aria-labelledby="grades-title">
+      <h2 id="grades-title">Оценки</h2>
+      <form id="grade-form" class="form-card">
+        <input type="text" id="grade-subject" placeholder="Название предмета" required>
+        <select id="grade-value" required>
+          <option value="">Выберите оценку</option>
+          <option value="5">5 - отлично</option>
+          <option value="4">4 - хорошо</option>
+          <option value="3">3 - удовлетворительно</option>
+          <option value="2">2 - неудовлетворительно</option>
+        </select>
+        <button type="submit" class="btn">Добавить оценку</button>
+      </form>
+      <div id="grades-result"></div>
+    </section>
+
+    <section id="schedule" class="screen" aria-labelledby="schedule-title">
+      <h2 id="schedule-title">Расписание</h2>
+      <div id="day-tabs" class="day-tabs" role="tablist" aria-label="Дни недели"></div>
+      <form id="lesson-form" class="form-card">
+        <input type="time" id="lesson-time" required>
+        <input type="text" id="lesson-subject" placeholder="Предмет" required>
+        <input type="text" id="lesson-room" placeholder="Аудитория">
+        <button type="submit" class="btn">Добавить пару</button>
+      </form>
+      <div id="lesson-list"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Нижнее меню">
+    <button data-screen="home" class="active" type="button"><span>🏠</span><span>Главная</span></button>
+    <button data-screen="tasks" type="button"><span>✓</span><span>Задачи</span></button>
+    <button data-screen="notes" type="button"><span>📝</span><span>Заметки</span></button>
+    <button data-screen="grades" type="button"><span>📊</span><span>Оценки</span></button>
+    <button data-screen="schedule" type="button"><span>📅</span><span>Расписание</span></button>
+  </nav>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
